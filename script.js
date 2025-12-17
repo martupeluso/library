@@ -54,16 +54,18 @@ const books = [
     }
 ];
 
-function Book(title, author, pages, read){
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.read = read;
-    this.id = crypto.randomUUID(); // generates a unique id, preventing issues when books get removed
-}
-
-Book.prototype.toggleRead = function(){
-    this.read = !this.read;
+class Book{
+    constructor(title, author, pages, read){
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.read = read;
+        this.id = crypto.randomUUID(); // generates a unique id, preventing issues when books get removed
+    }
+    
+    toggleRead(){
+        this.read = !this.read;
+    }
 }
 
 function processNewBook(){
