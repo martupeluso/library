@@ -6,6 +6,10 @@ const closeModalButton = document.querySelector(".close-btn");
 
 const form = document.querySelector("form");
 
+const title = document.querySelector("#title");
+const author = document.querySelector("#author");
+const pages = document.querySelector("#pages");
+
 addButton.addEventListener("click", () => {
     modal.showModal();
 });
@@ -15,10 +19,15 @@ closeModalButton.addEventListener("click", () => {
 });
 
 form.addEventListener("submit", e => {
-    processNewBook();
-    form.reset();
+    if (title.validity.valueMissing || author.validity.valueMissing || pages.validity.valueMissing || pages.validity.rangeUnderflow){
+        showEmptyFormInputMessage();
+    }else{
+        processNewBook();
+        form.reset();
+        modal.close();
+    }
+    
     e.preventDefault();
-    modal.close();
 });
 
 const books = [
@@ -145,6 +154,26 @@ function displayBooks(){
 
         card.append(bookTitle, authorName, numberOfPages, readStatus, deleteButton);
         booksContainer.append(card);
+    }
+}
+
+function showEmptyFormInputMessage(){
+    const titleErrorMessage = document.querySelector(".title-error-message");
+    const authorErrorMessage = document.querySelector(".author-error-message");
+    const pagesErrorMessage = document.querySelector(".pages-error-message");
+
+    if (title.validity.valueMissing){
+        titleErrorMessage.textContent = "Please enter the book's title."
+    }
+
+    if (author.validity.valueMissing){
+        authorErrorMessage.textContent = "Please enter the author's name."
+    }
+
+    if (pages.validity.valueMissing){
+        pagesErrorMessage.textContent = "Please enter the number of pages."
+    }else if (pages.validity.rangeUnderflow){
+        pagesErrorMessage.textContent = "Number can't be less than 1."
     }
 }
 
