@@ -115,7 +115,7 @@ function displayBooks(){
         authorName.textContent = book.author;
 
         const numberOfPages = document.createElement("p");
-        numberOfPages.textContent = `${book.pages} pages`;
+        numberOfPages.textContent = `${book.pages} ` + `${(book.pages == 1) ? "page" : "pages"}`;
 
         const readStatus = document.createElement("button");
         readStatus.textContent = book.read ? "Read" : "Not read";
