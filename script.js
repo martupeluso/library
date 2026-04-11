@@ -20,7 +20,7 @@ closeModalButton.addEventListener("click", () => {
 });
 
 form.addEventListener("submit", e => {
-    if (title.validity.valueMissing || author.validity.valueMissing || pages.validity.valueMissing || pages.validity.rangeUnderflow){
+    if (title.validity.valueMissing || author.validity.valueMissing || pages.validity.valueMissing || pages.validity.rangeUnderflow || pages.validity.badInput){
         showEmptyFormInputMessage();
     }else{
         processNewBook();
@@ -115,7 +115,7 @@ function displayBooks(){
         authorName.textContent = book.author;
 
         const numberOfPages = document.createElement("p");
-        numberOfPages.textContent = `${book.pages} ` + `${(book.pages == 1) ? "page" : "pages"}`;
+        numberOfPages.textContent = `${book.pages} ${(book.pages == 1) ? "page" : "pages"}`;
 
         const readStatus = document.createElement("button");
         readStatus.textContent = book.read ? "Read" : "Not read";
@@ -175,6 +175,8 @@ function showEmptyFormInputMessage(){
         pagesErrorMessage.textContent = "Please enter the number of pages."
     }else if (pages.validity.rangeUnderflow){
         pagesErrorMessage.textContent = "Number can't be less than 1."
+    }else{
+        pagesErrorMessage.textContent = "Please enter a number."
     }
 }
 
