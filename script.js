@@ -15,6 +15,7 @@ addButton.addEventListener("click", () => {
 });
 
 closeModalButton.addEventListener("click", () => {
+    form.reset();
     modal.close();
 });
 
